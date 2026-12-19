@@ -1,0 +1,34 @@
+@startuml
+!include <C4/C4_Container>
+title Horalis | C2 · Serviços do Compose e integrações configuráveis
+Person(staff, "Recepção e profissionais")
+Person(patient, "Paciente")
+System_Ext(mobile, "App do paciente")
+System_Ext(meta, "Meta", "WhatsApp Cloud API")
+System_Ext(twilio, "Twilio", "SMS")
+System_Ext(sentry, "Sentry", "Quando configurado")
+System_Boundary(h, "Horalis") {
+  Container(web, "nginx", "Nginx 1.27", "Arquivos públicos e proxy FastCGI")
+  Container(app, "app", "PHP-FPM 8.2 / Laravel 10", "Painel Blade e API v1")
+  Container(scheduler, "scheduler", "Laravel schedule:work", "Seleção por clínica")
+  Container(worker, "worker", "Laravel queue:work", "Entrega de lembretes")
+  ContainerDb(db, "postgres", "PostgreSQL 16", "Dados compartilhados por tenant_id")
+  ContainerDb(redis, "redis", "Redis 7", "Sessões, cache e filas")
+  ContainerDb(s3, "s3", "Adobe S3Mock no desenvolvimento", "API S3 de objetos privados")
+}
+Rel(staff,web,"Usa o painel","HTTP / HTML")
+Rel(patient,mobile,"Usa o aplicativo","Interface móvel")
+Rel(mobile,web,"Consome /api/v1","HTTP / JSON")
+Rel(web,app,"Encaminha requisições","FastCGI")
+Rel(app,db,"Consulta e grava","SQL / PDO pgsql")
+Rel(app,redis,"Lê e grava sessões e cache","RESP / Predis")
+Rel(app,s3,"Grava anexos","API S3 / HTTP")
+Rel(staff,s3,"Baixa com URL assinada","HTTP GET")
+Rel(scheduler,db,"Consulta agenda por clínica","SQL / PDO pgsql")
+Rel(scheduler,redis,"Aplica trava e publica jobs","RESP / Predis")
+Rel(worker,redis,"Consome notificacoes e default","RESP / Predis")
+Rel(worker,db,"Carrega e marca consulta","SQL / PDO pgsql")
+Rel(worker,meta,"Envia quando habilitado","HTTPS / JSON")
+Rel(worker,twilio,"Envia quando habilitado","HTTPS / formulário")
+Rel(app,sentry,"Captura exceções","SDK Sentry / HTTPS")
+@enduml

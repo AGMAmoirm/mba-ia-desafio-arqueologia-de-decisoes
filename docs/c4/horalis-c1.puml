@@ -1,0 +1,22 @@
+@startuml
+!include <C4/C4_Context>
+title Horalis | C1 · Contexto
+Person(staff, "Recepção e profissionais", "Operam a agenda da clínica")
+Person(patient, "Paciente", "Consulta horários e gerencia consultas")
+System(oms, "Horalis", "Agenda clínica multitenant")
+System_Ext(mobile, "App do paciente", "Cliente da API v1")
+System_Ext(meta, "WhatsApp Cloud API", "Meta")
+System_Ext(sms, "Twilio", "SMS")
+System_Ext(errors, "Sentry", "Recebe exceções quando configurado")
+System_Ext(bucket, "Serviço S3", "Guarda anexos privados")
+Rel(staff, oms, "Usa o painel")
+Rel(patient, mobile, "Opera o app")
+Rel(mobile, oms, "Consulta e altera agendamentos")
+Rel(oms, bucket, "Armazena arquivos e assina URLs")
+Rel(staff, bucket, "Baixa por URL temporária")
+Rel(oms, meta, "Solicita lembretes com aceite")
+Rel(oms, sms, "Solicita SMS de contingência")
+Rel(meta, patient, "Entrega WhatsApp")
+Rel(sms, patient, "Entrega SMS")
+Rel(oms, errors, "Reporta exceções")
+@enduml
