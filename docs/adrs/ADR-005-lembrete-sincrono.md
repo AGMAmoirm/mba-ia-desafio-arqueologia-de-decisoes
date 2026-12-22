@@ -1,8 +1,8 @@
-# ADR-004 · Enviar lembretes no comando agendado
+# ADR-005 · Enviar lembretes no comando agendado
 
 - Status: Superseded
 - Data: 2019-06-03
-- superseded by: [ADR-006](ADR-006-fila-redis.md)
+- superseded by: [ADR-007](ADR-007-fila-redis.md)
 
 ## Contexto
 

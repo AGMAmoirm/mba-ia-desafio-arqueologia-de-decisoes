@@ -1,8 +1,8 @@
-# ADR-005 · Guardar anexos no disco da instância
+# ADR-006 · Guardar anexos no disco da instância
 
 - Status: Superseded
 - Data: 2019-06-07
-- superseded by: [ADR-011](ADR-011-anexos-s3.md)
+- superseded by: [ADR-013](ADR-013-anexos-s3.md)
 
 ## Contexto
 

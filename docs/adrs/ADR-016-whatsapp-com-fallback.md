@@ -2,8 +2,8 @@
 
 - Status: Accepted
 - Data: 2023-09-12
-- amends: [ADR-007](ADR-007-contrato-de-canais.md)
-- amends: [ADR-008](ADR-008-sms-twilio.md)
+- amends: [ADR-008](ADR-008-contrato-de-canais.md)
+- amends: [ADR-009](ADR-009-sms-twilio.md)
 
 ## Contexto
 

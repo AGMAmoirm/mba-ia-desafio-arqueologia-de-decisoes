@@ -1,4 +1,4 @@
-# ADR-009 · Versionar a API REST do paciente pela URL
+# ADR-010 · Versionar a API REST do paciente pela URL
 
 - Status: Accepted
 - Data: 2021-02-17

@@ -1,8 +1,8 @@
-# ADR-008 · Adotar SMS via Twilio para os lembretes
+# ADR-009 · Adotar SMS via Twilio para os lembretes
 
 - Status: Accepted
 - Data: 2020-03-10
-- depends on: [ADR-007](ADR-007-contrato-de-canais.md)
+- depends on: [ADR-008](ADR-008-contrato-de-canais.md)
 - amended by: [ADR-016](ADR-016-whatsapp-com-fallback.md)
 
 ## Contexto

@@ -3,7 +3,7 @@
 - Status: Superseded
 - Data: 2019-04-02
 - depends on: [ADR-001](ADR-001-postgresql.md)
-- superseded by: [ADR-014](ADR-014-tenant-id.md)
+- superseded by: [ADR-015](ADR-015-tenant-id.md)
 
 ## Contexto
 

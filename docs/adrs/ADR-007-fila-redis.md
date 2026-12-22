@@ -1,10 +1,10 @@
-# ADR-006 · Transferir o envio para uma fila Redis
+# ADR-007 · Transferir o envio para uma fila Redis
 
 - Status: Accepted
 - Data: 2020-02-12
-- supersedes: [ADR-004](ADR-004-lembrete-sincrono.md)
-- amended by: [ADR-007](ADR-007-contrato-de-canais.md)
-- amended by: [ADR-014](ADR-014-tenant-id.md)
+- supersedes: [ADR-005](ADR-005-lembrete-sincrono.md)
+- amended by: [ADR-008](ADR-008-contrato-de-canais.md)
+- amended by: [ADR-015](ADR-015-tenant-id.md)
 
 ## Contexto
 

@@ -1,12 +1,13 @@
-# ADR-011 · Compartilhar anexos em S3 com URL temporária
+# ADR-013 · Compartilhar anexos em S3 com URL temporária
 
 - Status: Accepted
 - Data: 2021-08-10
-- supersedes: [ADR-005](ADR-005-anexos-locais.md)
+- supersedes: [ADR-006](ADR-006-anexos-locais.md)
+- depends on: [ADR-012](ADR-012-migracao-para-aws.md)
 
 ## Contexto
 
-A segunda instância introduziu erros intermitentes após upload. A equipe retirou a instância durante a investigação.
+Na AWS ([ADR-012](ADR-012-migracao-para-aws.md)), a segunda instância da aplicação subiu atrás do balanceador em 2021-08-09 e introduziu erros intermitentes após upload: o arquivo ficava no disco de uma instância e o download caía na outra. A equipe retirou a instância durante a investigação. No mesmo movimento, Rafael mandou as sessões, também gravadas em disco local, para o Redis do ElastiCache ("sessão é só SESSION_DRIVER=redis", A 2021-08-10, 11h13; implementação em `4e96d46`). Essa troca de driver não tem ADR própria; o índice explica por quê.
 
 ## Opções consideradas
 

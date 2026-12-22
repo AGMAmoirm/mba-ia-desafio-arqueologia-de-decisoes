@@ -1,8 +1,8 @@
-# ADR-007 · Desacoplar o job do canal de entrega
+# ADR-008 · Desacoplar o job do canal de entrega
 
 - Status: Accepted
 - Data: 2020-03-10
-- amends: [ADR-006](ADR-006-fila-redis.md)
+- amends: [ADR-007](ADR-007-fila-redis.md)
 - amended by: [ADR-016](ADR-016-whatsapp-com-fallback.md)
 
 ## Contexto

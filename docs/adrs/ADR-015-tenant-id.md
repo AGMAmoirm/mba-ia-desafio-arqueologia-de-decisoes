@@ -1,11 +1,11 @@
-# ADR-014 · Unificar os dados com escopo por tenant_id
+# ADR-015 · Unificar os dados com escopo por tenant_id
 
 - Status: Accepted
 - Data: 2022-05-20
 - supersedes: [ADR-003](ADR-003-schema-por-clinica.md)
-- depends on: [ADR-013](ADR-013-protecao-de-campos.md)
-- amends: [ADR-010](ADR-010-tokens-sanctum.md)
-- amends: [ADR-006](ADR-006-fila-redis.md)
+- depends on: [ADR-014](ADR-014-protecao-de-campos.md)
+- amends: [ADR-011](ADR-011-tokens-sanctum.md)
+- amends: [ADR-007](ADR-007-fila-redis.md)
 
 ## Contexto
 
@@ -29,9 +29,15 @@ Consultas fora do escopo global exigem revisão e testes de isolamento. A separa
 
 A ata previa enviar tenant_id no job. Em `827b1b7`, `app/Jobs/EnviarLembreteAgendamento.php` passou a receber só agendamentoId. Needs Input — por que a implementação se afastou da ata? O comando de conversão de campos aparece em `1896d92`. A confirmação de contagens não comprova a conversão de cada campo. Needs Input — quando se verificou a conversão em todos os schemas?
 
+## Divergência entre fontes
+
+- **T (ata de 2022-05-20):** o motivo é o deploy, ou seja, o tempo de migração que cresce com o número de clínicas e o estado misto durante a publicação. A economia de RDS aparece como "efeito colateral bem-vindo", e Rafael pede para "não vender a mudança internamente como economia".
+- **G (#geral, 2023-10-17):** Helena, preparando slides para o conselho, diz que "a unificação do banco foi pra economizar no RDS", e Thiago confirma que a conta caiu.
+- **Fonte adotada:** T. É contemporânea à decisão, registra as opções avaliadas e liga a decisão ao incidente de 2022-04-12 (P). G é posterior, fala de memória para outro público e confirma só o efeito no custo, que T já previa. Por isso o motivo registrado aqui é o deploy, e a economia aparece como consequência.
+
 ## Evidências
 
-T, opções e riscos, e P. G em 2023-10-17 atribui a mudança à economia de RDS. Adoto T por registrar a deliberação contemporânea, as opções e o incidente que a originou. A própria ata chama a economia de efeito colateral. A em 2022-06-27. Tabelas em `08fab1a`, remoção em `827b1b7`.
+T, opções e riscos, e P. G em 2023-10-17, 15h00–15h04. A em 2022-06-27. Tabelas em `08fab1a`, remoção em `827b1b7`.
 
 - Implementação ou referência histórica em `396964c` · `app/Tenancy/TenantScope.php`.
 - A · [contexto/slack/arquitetura.md](../../contexto/slack/arquitetura.md)

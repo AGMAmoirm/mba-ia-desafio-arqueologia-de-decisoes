@@ -2,7 +2,7 @@
 
 - Status: Accepted
 - Data: 2019-04-02
-- amended by: [ADR-009](ADR-009-api-rest-versionada.md)
+- amended by: [ADR-010](ADR-010-api-rest-versionada.md)
 
 ## Contexto
 

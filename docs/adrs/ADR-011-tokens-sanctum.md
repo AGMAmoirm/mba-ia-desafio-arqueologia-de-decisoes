@@ -1,9 +1,9 @@
-# ADR-010 · Autenticar o app com tokens Sanctum
+# ADR-011 · Autenticar o app com tokens Sanctum
 
 - Status: Accepted
 - Data: 2021-02-17
-- depends on: [ADR-009](ADR-009-api-rest-versionada.md)
-- amended by: [ADR-014](ADR-014-tenant-id.md)
+- depends on: [ADR-010](ADR-010-api-rest-versionada.md)
+- amended by: [ADR-015](ADR-015-tenant-id.md)
 
 ## Contexto
 
